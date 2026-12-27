@@ -1,18 +1,42 @@
 console.log("JS connected!");
 
-const myProjects = [
+const projects = [
   { id: 1, title: "Сайт-візитка", tech: "HTML/CSS" },
-  { id: 2, title: "Магазин", tech: "JavaScript" }
+  { id: 2, title: "Todo App", tech: "JavaScript" },
+  { id: 3, title: "Портфоліо", tech: "HTML/CSS/JS" }
 ];
-console.log(myProjects[0]);
-console.log(myProjects[0].title);
 
-const list = document.querySelector('#projects-list');
-if (list) {
-  myProjects.forEach(project => {
-    const li = document.createElement('li');
-    li.textContent = project.title + " (" + project.tech + ")";
-    list.appendChild(li);
+function createProjectCard(project) {
+  return `
+    <article class="project-card">
+      <h3>${project.title}</h3>
+      <p>${project.tech}</p>
+    </article>
+  `;
+}
+
+const container = document.querySelector('#projects-container');
+
+function renderProjects(list) {
+  if (!container) return;
+  if (list.length === 0) {
+    container.innerHTML = '<p class="empty">Нічого не знайдено</p>';
+    return;
+  }
+  container.innerHTML = list.map(project => createProjectCard(project)).join('');
+}
+
+renderProjects(projects);
+
+const searchInput = document.querySelector('#search-input');
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const value = searchInput.value.trim().toLowerCase();
+    const filtered = projects.filter(project =>
+      project.title.toLowerCase().includes(value) ||
+      project.tech.toLowerCase().includes(value)
+    );
+    renderProjects(filtered);
   });
 }
 

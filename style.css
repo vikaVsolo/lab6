@@ -87,3 +87,8 @@ img { max-width: 100%; height: auto; }
   border-radius: 8px;
   width: min(90%, 28rem);
 }
+#search-input { display: block; width: 100%; margin-bottom: 1rem; padding: 0.5rem; }
+.empty { grid-column: 1 / -1; text-align: center; }
+input:focus { outline: 3px solid #000; outline-offset: 2px; }
+.dark-theme #search-input { background: #1e1e1e; color: #fff; border: 1px solid #888; }
+.dark-theme #search-input:focus { outline-color: #fff; }
