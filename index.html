@@ -18,6 +18,7 @@
                 <li><a href="#contacts">Контакти</a></li>
             </ul>
         </nav>
+        <button id="theme-toggle" type="button">Змінити тему</button>
     </header>
 
     <main>
@@ -38,6 +39,7 @@
 
         <section id="projects">
             <h2>Проєкти</h2>
+            <ul id="projects-list"></ul>
             <div class="projects-container">
                 <article class="project-card">
                     <h3>Перша сторінка</h3>
@@ -60,11 +62,25 @@
         <section id="contacts">
             <h2>Контакти</h2>
             <p>GitHub: <a href="https://github.com/vikaVsolo">vikaVsolo</a></p>
+            <button id="open-modal" type="button">Контакти</button>
         </section>
     </main>
 
     <footer>
         <p>© 2026 Вікторія Солодар</p>
     </footer>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button id="close-modal" type="button">Закрити</button>
+            <form id="contact-form">
+                <label for="user-name">Ваше ім'я</label>
+                <input type="text" id="user-name" placeholder="Наприклад, Олена">
+                <button type="submit">Надіслати</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

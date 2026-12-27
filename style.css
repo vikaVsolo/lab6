@@ -65,3 +65,25 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 768px) {
   nav ul { flex-direction: row; gap: 1.25rem; }
 }
+.dark-theme { background-color: #111; color: #fff; }
+.dark-theme h1, .dark-theme h2, .dark-theme a { color: #8ab4f8; }
+.dark-theme .project-card { background: #1e1e1e; }
+.dark-theme a:focus, .dark-theme button:focus { outline-color: #fff; }
+.dark-theme .modal-content button:focus { outline-color: #000; }
+
+.modal { display: none; }
+.modal.is-open {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+.modal-content {
+  background: #fff;
+  color: #111;
+  padding: 1.5rem;
+  border-radius: 8px;
+  width: min(90%, 28rem);
+}
