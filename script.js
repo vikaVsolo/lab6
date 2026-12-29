@@ -1,9 +1,9 @@
 console.log("JS connected!");
 
 const projects = [
-  { id: 1, title: "Сайт-візитка", tech: "HTML/CSS" },
-  { id: 2, title: "Todo App", tech: "JavaScript" },
-  { id: 3, title: "Портфоліо", tech: "HTML/CSS/JS" }
+  { id: 1, title: "Перша сторінка", tech: "HTML, Git", link: "https://vikavsolo.github.io/my-web-project/" },
+  { id: 2, title: "Адаптивна верстка", tech: "CSS Flexbox і Grid", link: "https://vikavsolo.github.io/lab3/" },
+  { id: 3, title: "Інтерактивне портфоліо", tech: "JavaScript", link: "https://vikavsolo.github.io/lab5/" }
 ];
 
 function createProjectCard(project) {
@@ -11,6 +11,7 @@ function createProjectCard(project) {
     <article class="project-card">
       <h3>${project.title}</h3>
       <p>${project.tech}</p>
+      <a href="${project.link}">Відкрити: ${project.title}</a>
     </article>
   `;
 }
