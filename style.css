@@ -92,3 +92,4 @@ img { max-width: 100%; height: auto; }
 input:focus { outline: 3px solid #000; outline-offset: 2px; }
 .dark-theme #search-input { background: #1e1e1e; color: #fff; border: 1px solid #888; }
 .dark-theme #search-input:focus { outline-color: #fff; }
+#name-error { color: #b91c1c; }

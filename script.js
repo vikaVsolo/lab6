@@ -61,13 +61,22 @@ if (openBtn && closeBtn && modal) {
 
 const form = document.querySelector('#contact-form');
 const nameInput = document.querySelector('#user-name');
-if (form && nameInput) {
+const nameError = document.querySelector('#name-error');
+
+if (form && nameInput && nameError) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (nameInput.value.trim().length < 2) {
-      alert("Ім'я має містити щонайменше 2 символи");
+      nameError.textContent = "Ім'я має містити щонайменше 2 символи";
     } else {
+      nameError.textContent = "";
       alert("Форму відправлено!");
+    }
+  });
+
+  nameInput.addEventListener('input', () => {
+    if (nameInput.value.trim().length >= 2) {
+      nameError.textContent = "";
     }
   });
 }
